@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>China's Soybean Industry Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest"></script>
+</head>
+<body class="bg-[#f7f7f7] text-[#1a1a1a]">
+    <div class="container mx-auto px-4 py-8 max-w-5xl">
+        <header class="mb-8">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <div class="text-sm text-gray-500 uppercase tracking-wider font-geist-mono">Industry Analysis Report</div>
+                    <h1 class="text-3xl md:text-4xl font-semibold mt-1">China's Soybean Industry</h1>
+                    <div class="text-sm text-gray-500 mt-2">Challenges, Trade Friction Impacts, and Strategic Solutions</div>
+                </div>
+                <div class="bg-white border border-gray-200 rounded-lg p-3 hidden md:block">
+                    <i data-lucide="sprout" class="w-8 h-8 text-gray-700"></i>
+                </div>
+            </div>
+            <div class="h-[1px] bg-gray-200 w-full"></div>
+        </header>
+
+        <!-- Executive Summary -->
+        <section class="mb-12 bg-white border border-gray-200 rounded-lg p-6">
+            <h2 class="text-xl font-semibold mb-4">Executive Summary</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="border-l-2 border-gray-700 pl-4">
+                    <div class="font-geist-mono text-xs uppercase text-gray-500 mb-1">Structural Dependency</div>
+                    <p class="text-sm">China's high soybean import dependency (over 80%) stems from rapidly growing demand, resource constraints, and low comparative advantage in domestic production.</p>
+                </div>
+                <div class="border-l-2 border-gray-700 pl-4">
+                    <div class="font-geist-mono text-xs uppercase text-gray-500 mb-1">Trade Friction Impact</div>
+                    <p class="text-sm">US-China trade friction has reshaped trade flows, increased import costs in certain periods, and accelerated diversification of import sources.</p>
+                </div>
+                <div class="border-l-2 border-gray-700 pl-4">
+                    <div class="font-geist-mono text-xs uppercase text-gray-500 mb-1">Strategic Solutions</div>
+                    <p class="text-sm">A multi-dimensional approach combining demand-side management, supply-side optimization, and global strategic positioning is essential for industry transformation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Metrics -->
+        <section class="mb-12">
+            <h2 class="text-xl font-semibold mb-4">Key Industry Metrics</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white border border-gray-200 rounded-lg p-5">
+                    <div class="font-geist-mono text-xs uppercase text-gray-500 mb-2">Import Dependency (2023)</div>
+                    <div class="flex items-end">
+                        <span class="text-3xl font-bold">83.41%</span>
+                        <span class="text-sm text-gray-500 ml-2 mb-1">High external reliance</span>
+                    </div>
+                    <div class="mt-4">
+                        <canvas id="importChart" height="150"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white border border-gray-200 rounded-lg p-5">
+                    <div class="font-geist-mono text-xs uppercase text-gray-500 mb-2">Domestic Production (2023)</div>
+                    <div class="flex items-end">
+                        <span class="text-3xl font-bold">20.84M</span>
+                        <span class="text-sm text-gray-500 ml-2 mb-1">tons (historic high)</span>
+                    </div>
+                    <div class="mt-4">
+                        <canvas id="productionChart" height="150"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white border border-gray-200 rounded-lg p-5">
+                    <div class="font-geist-mono text-xs uppercase text-gray-500 mb-2">Self-Sufficiency Challenge</div>
+                    <div class="flex items-end">
+                        <span class="text-3xl font-bold">16.59%</span>
+                        <span class="text-sm text-gray-500 ml-2 mb-1">self-sufficiency rate</span>
+                    </div>
+                    <div class="mt-4">
+                        <canvas id="sufficiencyChart" height="150"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Root Causes Analysis -->
+        <section class="mb-12">
+            <h2 class="text-xl font-semibold mb-4">Root Causes of Import Dependency</h2>
+            <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+                <div class="tabs border-b border-gray-200">
+                    <button class="tab-btn active px-5 py-3 font-medium" data-tab="historical">Historical Evolution</button>
+                    <button class="tab-btn px-5 py-3 font-medium" data-tab="economic">Economic Factors</button>
+                    <button class="tab-btn px-5 py-3 font-medium" data-tab="policy">Policy Factors</button>
+                    <button class="tab-btn px-5 py-3 font-medium" data-tab="market">Market Demand</button>
+                    <button class="tab-btn px-5 py-3 font-medium" data-tab="technological">Technological Gaps</button>
+                </div>
+                <div class="tab-content p-6 active" id="historical">
+                    <h3 class="text-lg font-semibold mb-3">Historical Transition from Exporter to Importer</h3>
+                    <p class="mb-3">China transformed from a soybean net exporter to a highly import-dependent country over the past decades. This transition was accelerated by:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>1990s: Gradual opening of agricultural markets during economic reforms</li>
+                        <li>2001: WTO accession reduced import tariffs to 3%, allowing large influx of cheaper imported soybeans</li>
+                        <li>2003-2004: The "Soybean Crisis" - international grain traders manipulated prices, causing severe losses to domestic crushers, leading to foreign acquisitions of Chinese crushing enterprises</li>
+                        <li>2008-2013: Temporary storage policy created price inversions between domestic and imported soybeans, further squeezing market space for domestic production</li>
+                    </ul>
+                </div>
+                <div class="tab-content p-6" id="economic">
+                    <h3 class="text-lg font-semibold mb-3">Comparative Disadvantage in Production Economics</h3>
+                    <p class="mb-3">Economic factors heavily influence China's soybean import dependency:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Resource constraints:</strong> Limited per capita arable land and water resources force China to prioritize staple foods (rice, wheat)</li>
+                        <li><strong>Yield disparities:</strong> Chinese soybean yields (130 kg/mu) lag significantly behind the US (230.67 kg/mu) and Brazil (236.67 kg/mu)</li>
+                        <li><strong>Comparative profit disadvantage:</strong> Planting soybeans generates lower returns than corn and other crops, reducing farmers' incentives</li>
+                        <li><strong>Price dynamics:</strong> Even during periods of growth, domestic soybean prices typically exceed import prices</li>
+                        <li><strong>Global cost advantage:</strong> Large-scale mechanized production in the Americas creates a persistent cost advantage for imported soybeans</li>
+                    </ul>
+                </div>
+                <div class="tab-content p-6" id="policy">
+                    <h3 class="text-lg font-semibold mb-3">Policy-Driven Dependency</h3>
+                    <p class="mb-3">Several policy decisions have contributed to the current import dependency:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Trade liberalization:</strong> After WTO accession, China lowered soybean import tariffs to 3%, allowing massive inflows of cheap imports</li>
+                        <li><strong>Foreign control of processing:</strong> The 2003-2004 "Soybean Crisis" led to multinational grain companies (ADM, Bunge, Cargill, Louis Dreyfus) gaining control of over 70% of China's soybean processing and trade</li>
+                        <li><strong>Temporary storage policy (2008-2013):</strong> Created price inversions between domestic and imported soybeans, reducing domestic enterprises' incentives to purchase local soybeans</li>
+                        <li><strong>Staple grain priority:</strong> Historical policy emphasis on self-sufficiency in rice and wheat has often come at the expense of oilseeds like soybeans</li>
+                        <li><strong>Agricultural subsidies structure:</strong> Until recently, subsidy systems favored other crops over soybeans</li>
+                    </ul>
+                </div>
+                <div class="tab-content p-6" id="market">
+                    <h3 class="text-lg font-semibold mb-3">Exploding Demand and Consumption Patterns</h3>
+                    <p class="mb-3">Market demand has been the primary driver of increased imports:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Massive consumption growth:</strong> China's soybean consumption reached 117 million tons in 2023, with a massive supply gap that domestic production cannot fill</li>
+                        <li><strong>Crushing dominance:</strong> 83.38% of soybean consumption goes to crushing for oil and meal, primarily driven by feed demand</li>
+                        <li><strong>Rising protein consumption:</strong> Increasing meat, egg, and dairy consumption drives demand for soybean meal as feed protein</li>
+                        <li><strong>Urbanization effects:</strong> Dietary shifts associated with urbanization have increased both direct and indirect soybean consumption</li>
+                        <li><strong>Market segment division:</strong> A dual market has emerged where domestic non-GMO soybeans serve food uses while imported GMO soybeans fulfill crushing demand</li>
+                    </ul>
+                </div>
+                <div class="tab-content p-6" id="technological">
+                    <h3 class="text-lg font-semibold mb-3">Technological Gaps Limit Productivity</h3>
+                    <p class="mb-3">Technological limitations constrain domestic production capacity:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Breeding technology gap:</strong> China lags in advanced breeding technologies compared to major producing countries</li>
+                        <li><strong>GMO policy restrictions:</strong> Limited adoption of GM technology has inhibited yield improvements</li>
+                        <li><strong>Mechanization challenges:</strong> Smaller field sizes and scattered production limit full mechanization benefits</li>
+                        <li><strong>Agronomic practices:</strong> Gaps in optimal cultivation techniques, pest management, and precision agriculture</li>
+                        <li><strong>Processing technology:</strong> The technological advantage of multinational processors has strengthened imported soybean's market position</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trade Friction Impact -->
+        <section class="mb-12">
+            <h2 class="text-xl font-semibold mb-4">Impact of US-China Trade Friction</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-3">Direct Impacts</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full mr-3">
+                                <i data-lucide="arrow-down-right" class="w-4 h-4 text-red-500"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Sharp Decline in US Exports</h4>
+                                <p class="text-sm text-gray-600">Tariffs of up to 47% made US soybeans uncompetitive, drastically reducing exports to China</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full mr-3">
+                                <i data-lucide="shuffle" class="w-4 h-4 text-blue-500"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Trade Flow Restructuring</h4>
+                                <p class="text-sm text-gray-600">Import source diversification: Brazil's share grew to 71%, US dropped to 21% of China's imports</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full mr-3">
+                                <i data-lucide="trending-up" class="w-4 h-4 text-amber-500"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Cost & Price Fluctuations</h4>
+                                <p class="text-sm text-gray-600">Import costs increased during certain periods, though market adjustments partially mitigated impacts</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-3">Industry Chain Transmission</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full mr-3">
+                                <i data-lucide="factory" class="w-4 h-4 text-gray-700"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Crushing Industry Adaptation</h4>
+                                <p class="text-sm text-gray-600">Processors adjusted sourcing strategies, with some facing higher or more volatile raw material costs</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full mr-3">
+                                <i data-lucide="beef" class="w-4 h-4 text-gray-700"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Livestock Sector Pressure</h4>
+                                <p class="text-sm text-gray-600">Potential increases in soybean meal prices threatened to raise feed costs for livestock producers</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full mr-3">
+                                <i data-lucide="settings" class="w-4 h-4 text-gray-700"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Structural Adaptation</h4>
+                                <p class="text-sm text-gray-600">Trade friction accelerated initiatives to reduce import dependency and strengthen domestic production</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strategic Solutions -->
+        <section class="mb-12">
+            <h2 class="text-xl font-semibold mb-4">Strategic Solutions for Industry Transformation</h2>
+            <div class="space-y-6">
+                <!-- Demand Side -->
+                <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 flex-shrink-0 bg-gray-100 rounded-full flex items-center justify-center">
+                                <i data-lucide="trending-down" class="w-5 h-5 text-blue-600"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold">Demand-Side Management</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            <div class="border-l-2 border-blue-600 pl-4">
+                                <h4 class="font-medium">Low-Protein Feed Technology</h4>
+                                <p class="text-sm text-gray-600">Promote low-protein diets supplemented with industrial amino acids, potentially saving 12 million tons of soybeans annually according to Ministry of Agriculture estimates</p>
+                            </div>
+                            <div class="border-l-2 border-blue-600 pl-4">
+                                <h4 class="font-medium">Alternative Protein Development</h4>
+                                <p class="text-sm text-gray-600">Explore alternative protein sources for animal feed: cottonseed meal, rapeseed meal, insect protein, and microbial proteins</p>
+                            </div>
+                            <div class="border-l-2 border-blue-600 pl-4">
+                                <h4 class="font-medium">Consumption Guidance</h4>
+                                <p class="text-sm text-gray-600">Long-term dietary adjustment to balance consumption patterns of protein sources that rely heavily on soybean meal</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Supply Side -->
+                <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 flex-shrink-0 bg-gray-100 rounded-full flex items-center justify-center">
+                                <i data-lucide="sprout" class="w-5 h-5 text-green-600"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold">Supply-Side Optimization</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-medium mb-3">Technology-Driven Yield Improvement</h4>
+                                <ul class="text-sm text-gray-600 space-y-2 list-disc pl-5">
+                                    <li>Accelerate breeding innovation for high-yield, high-protein varieties</li>
+                                    <li>Advance cultivation techniques: precision planting, fertilization</li>
+                                    <li>Expand soybean-corn strip intercropping for higher land use efficiency</li>
+                                    <li>Cautiously evaluate GMO technology where appropriate</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-3">Differentiation & Value Enhancement</h4>
+                                <ul class="text-sm text-gray-600 space-y-2 list-disc pl-5">
+                                    <li>Strengthen "Non-GMO" branding for domestic soybeans (premium of ¥800/ton)</li>
+                                    <li>Develop specialty soybeans (high oleic, pharmaceutical grade)</li>
+                                    <li>Optimize crop rotation subsidies to improve planting incentives</li>
+                                    <li>Foster industry integration from production to processing</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Global Strategy -->
+                <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 flex-shrink-0 bg-gray-100 rounded-full flex items-center justify-center">
+                                <i data-lucide="globe" class="w-5 h-5 text-purple-600"></i>
+                            </div>
+                            <h3 class="text-lg font-semibold">Global Strategic Positioning</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            <div class="border-l-2 border-purple-600 pl-4">
+                                <h4 class="font-medium">Import Source Diversification</h4>
+                                <p class="text-sm text-gray-600">Maintain stable trade with Brazil and Argentina while developing new supplier relationships with Russia, Kazakhstan, and other potential partners</p>
+                            </div>
+                            <div class="border-l-2 border-purple-600 pl-4">
+                                <h4 class="font-medium">Enhance Market Influence</h4>
+                                <p class="text-sm text-gray-600">Strengthen the international influence of Dalian Commodity Exchange (DCE) soybean futures to integrate "China price" into international pricing mechanisms</p>
+                            </div>
+                            <div class="border-l-2 border-purple-600 pl-4">
+                                <h4 class="font-medium">International Agricultural Cooperation</h4>
+                                <p class="text-sm text-gray-600">Pursue strategic agricultural investments and partnerships along the Belt and Road Initiative to secure stable supply chains</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="mb-12 bg-white border border-gray-200 rounded-lg p-6">
+            <h2 class="text-xl font-semibold mb-4">Conclusion: Toward a Resilient Soybean Industry</h2>
+            <p class="mb-4">China's soybean industry challenges require a comprehensive, multi-dimensional approach. Complete self-sufficiency is unrealistic given resource constraints, but enhancing resilience is both necessary and achievable.</p>
+            
+            <div class="mb-4">
+                <div class="font-medium mb-2">Strategic Priorities:</div>
+                <ul class="list-disc pl-6 space-y-1 text-sm">
+                    <li>Focus on securing critical needs (food, seed) while accepting some dependency for feed and oil</li>
+                    <li>Strengthen supply chain resilience through diversification rather than isolation</li>
+                    <li>Develop differentiated positioning for domestic soybeans (high-protein, non-GMO food grade)</li>
+                    <li>Balance food security with economic efficiency through evidence-based policy</li>
+                </ul>
+            </div>
+            
+            <p>While trade friction creates challenges, it also provides opportunities for reflection and adjustment. The key lies in whether these opportunities can be seized to transform China's soybean industry toward higher quality, sustainable development.</p>
+        </section>
+
+        <footer class="text-center text-sm text-gray-500 mt-12 border-t border-gray-200 pt-6">
+            <p>Built with <a href="https://flowith.net" target="_blank" class="underline">Flowith Oracle</a>.</p>
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="chart-imports.js"></script>
+    <script src="chart-production.js"></script>
+    <script src="chart-self-sufficiency.js"></script>
+    
+    <script>
+        window.addEventListener("wheel", (e)=> {
+          const isPinching = e.ctrlKey
+          if(isPinching) e.preventDefault()
+        }, { passive: false })
+    </script>
+</body>
+</html>
